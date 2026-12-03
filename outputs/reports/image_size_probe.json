@@ -1,0 +1,104 @@
+{
+  "split": "train",
+  "n_sampled": 12,
+  "resolution_counts": {
+    "1360x765": 1,
+    "1400x788": 2,
+    "1400x1050": 5,
+    "1920x1080": 1,
+    "2000x1500": 2,
+    "1916x1078": 1
+  },
+  "details": [
+    {
+      "stem": "0000263_05001_d_0000192",
+      "width": 1360,
+      "height": 765,
+      "ann_max_x_plus_w": 215.0,
+      "ann_max_y_plus_h": 192.0
+    },
+    {
+      "stem": "9999940_00000_d_0000025",
+      "width": 1400,
+      "height": 788,
+      "ann_max_x_plus_w": 899.0,
+      "ann_max_y_plus_h": 786.0
+    },
+    {
+      "stem": "9999984_00000_d_0000088",
+      "width": 1400,
+      "height": 1050,
+      "ann_max_x_plus_w": 1046.0,
+      "ann_max_y_plus_h": 834.0
+    },
+    {
+      "stem": "9999962_00000_d_0000006",
+      "width": 1400,
+      "height": 1050,
+      "ann_max_x_plus_w": 1170.0,
+      "ann_max_y_plus_h": 996.0
+    },
+    {
+      "stem": "9999951_00000_d_0000186",
+      "width": 1400,
+      "height": 788,
+      "ann_max_x_plus_w": 1272.0,
+      "ann_max_y_plus_h": 739.0
+    },
+    {
+      "stem": "0000226_04475_d_0000017",
+      "width": 1920,
+      "height": 1080,
+      "ann_max_x_plus_w": 1341.0,
+      "ann_max_y_plus_h": 1080.0
+    },
+    {
+      "stem": "9999981_00000_d_0000050",
+      "width": 1400,
+      "height": 1050,
+      "ann_max_x_plus_w": 1363.0,
+      "ann_max_y_plus_h": 1050.0
+    },
+    {
+      "stem": "9999945_00000_d_0000037",
+      "width": 1400,
+      "height": 1050,
+      "ann_max_x_plus_w": 1398.0,
+      "ann_max_y_plus_h": 1019.0
+    },
+    {
+      "stem": "9999964_00000_d_0000034",
+      "width": 1400,
+      "height": 1050,
+      "ann_max_x_plus_w": 1400.0,
+      "ann_max_y_plus_h": 1050.0
+    },
+    {
+      "stem": "9999998_00138_d_0000116",
+      "width": 2000,
+      "height": 1500,
+      "ann_max_x_plus_w": 1594.0,
+      "ann_max_y_plus_h": 1451.0
+    },
+    {
+      "stem": "9999937_00000_d_0000066",
+      "width": 1916,
+      "height": 1078,
+      "ann_max_x_plus_w": 1913.0,
+      "ann_max_y_plus_h": 766.0
+    },
+    {
+      "stem": "9999999_00883_d_0000405",
+      "width": 2000,
+      "height": 1500,
+      "ann_max_x_plus_w": 2000.0,
+      "ann_max_y_plus_h": 1030.0
+    }
+  ],
+  "annotation_within_image": {
+    "violations": 0,
+    "ok": true,
+    "note": "标注外接值超过实测图像尺寸 = 之前推断的分辨率偏小"
+  },
+  "note": "抽样结果，非全量统计；用于确定量级与 scale"
+}

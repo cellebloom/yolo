@@ -1,0 +1,43 @@
+{
+  "split": "val",
+  "ann_dir": "datasets\\VisDrone\\raw\\VisDrone2019-DET-val\\annotations",
+  "label_dir": "datasets\\VisDrone\\processed\\val\\labels",
+  "size_source": "images",
+  "size_confidence": {
+    "MEASURED": 548
+  },
+  "size_distribution": {
+    "1920x1080": 19,
+    "960x540": 121,
+    "1360x765": 408
+  },
+  "excluded_sequences": [],
+  "counters": {
+    "raw_cat_4": 14064,
+    "dropped_category": 31325,
+    "raw_cat_10": 4886,
+    "raw_cat_2": 5125,
+    "raw_cat_1": 8844,
+    "kept": 8844,
+    "raw_cat_8": 532,
+    "raw_cat_7": 1045,
+    "raw_cat_3": 1287,
+    "raw_cat_0": 1378,
+    "raw_cat_6": 750,
+    "raw_cat_5": 1975,
+    "images_with_labels": 520,
+    "raw_cat_11": 32,
+    "images_without_labels": 28,
+    "raw_cat_9": 251,
+    "files_total": 548,
+    "files_written": 548,
+    "bad_lines_total": 0
+  },
+  "rules": [
+    "category == 1 only (pedestrian)",
+    "score == 0 dropped",
+    "x_min,y_min,w,h -> normalized cx,cy,w,h",
+    "empty label files kept (image has no pedestrian)"
+  ],
+  "warning": null
+}

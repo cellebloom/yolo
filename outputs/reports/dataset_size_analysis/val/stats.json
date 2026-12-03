@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "ann_dir": "datasets\\VisDrone\\raw\\VisDrone2019-DET-val\\annotations",
+    "out_dir": "outputs\\reports\\dataset_size_analysis\\val",
+    "files_scanned": 548,
+    "format": "8 字段: 548 个文件",
+    "filters": "category==1(pedestrian) AND score==1 AND w>0 AND h>0",
+    "measurement_scale": "原始图像像素，bbox 高度（非面积、非网络输入尺度）",
+    "note": "本统计只使用 GT 标注，未使用任何模型预测，故不存在按模型表现调桶的可能"
+  },
+  "counters": {
+    "files": 548,
+    "raw_cat_0": 1378,
+    "raw_cat_1": 8844,
+    "raw_cat_10": 4886,
+    "raw_cat_11": 32,
+    "raw_cat_2": 5125,
+    "raw_cat_3": 1287,
+    "raw_cat_4": 14064,
+    "raw_cat_5": 1975,
+    "raw_cat_6": 750,
+    "raw_cat_7": 1045,
+    "raw_cat_8": 532,
+    "raw_cat_9": 251
+  },
+  "boxes": {
+    "kept_pedestrian_score1": 8844,
+    "pedestrian_score0_dropped": 0,
+    "people_cat2_total": 5125,
+    "people_share_of_person_like": 0.366884
+  },
+  "height_px": {
+    "n": 8844,
+    "min": 3.0,
+    "max": 385.0,
+    "mean": 30.75497512437811,
+    "std": 17.999993815240522,
+    "p01": 7.0,
+    "p05": 11.0,
+    "p25": 19.0,
+    "median": 28.0,
+    "p75": 39.0,
+    "p95": 58.0,
+    "p99": 87.0
+  },
+  "width_px": {
+    "n": 8844,
+    "min": 2.0,
+    "max": 157.0,
+    "mean": 13.075983717774763,
+    "std": 8.774809347456413,
+    "p01": 3.0,
+    "p05": 4.0,
+    "p25": 7.0,
+    "median": 11.0,
+    "p75": 16.0,
+    "p95": 28.0,
+    "p99": 44.0
+  },
+  "area_px2": {
+    "n": 8844,
+    "min": 6.0,
+    "max": 58135.0,
+    "mean": 537.8870420624152,
+    "std": 1156.6127239138514,
+    "p01": 27.0,
+    "p05": 54.0,
+    "p25": 140.0,
+    "median": 295.0,
+    "p75": 624.0,
+    "p95": 1550.0,
+    "p99": 3409.2499999999927
+  },
+  "buckets_proposed": [
+    {
+      "name": "A1_tiny",
+      "lo": 0.0,
+      "hi": 16.0,
+      "count": 1273,
+      "share": 0.143939
+    },
+    {
+      "name": "A2_small",
+      "lo": 16.0,
+      "hi": 32.0,
+      "count": 4078,
+      "share": 0.461104
+    },
+    {
+      "name": "A3_medium",
+      "lo": 32.0,
+      "hi": 64.0,
+      "count": 3190,
+      "share": 0.360697
+    },
+    {
+      "name": "A4_large",
+      "lo": 64.0,
+      "hi": null,
+      "count": 303,
+      "share": 0.034261
+    }
+  ],
+  "buckets_recommended": [
+    {
+      "name": "A1_tiny",
+      "lo": 0.0,
+      "hi": 16.0,
+      "count": 1273,
+      "share": 0.143939
+    },
+    {
+      "name": "A2_small",
+      "lo": 16.0,
+      "hi": 32.0,
+      "count": 4078,
+      "share": 0.461104
+    },
+    {
+      "name": "A3_medium+A4_large",
+      "lo": 32.0,
+      "hi": null,
+      "count": 3493,
+      "share": 0.394957
+    }
+  ],
+  "bucket_notes": [
+    "A4_large 占比 3.43% < 5%，并入左邻 A3_medium → [32, ∞) px（合并后 39.50%）"
+  ],
+  "per_image": {
+    "images_with_boxes": 520,
+    "images_without_boxes": 28,
+    "boxes_per_image_mean": 17.01,
+    "boxes_per_image_max": 172
+  }
+}

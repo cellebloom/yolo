@@ -1,0 +1,28 @@
+{
+  "frozen": false,
+  "frozen_note": "Phase 1 定稿后把 frozen 改为 true，此后任何改动都要在报告里说明原因",
+  "buckets": [
+    {
+      "name": "A1_tiny",
+      "lo": 0.0,
+      "hi": 16.0,
+      "count": 1273,
+      "share": 0.143939
+    },
+    {
+      "name": "A2_small",
+      "lo": 16.0,
+      "hi": 32.0,
+      "count": 4078,
+      "share": 0.461104
+    },
+    {
+      "name": "A3_medium+A4_large",
+      "lo": 32.0,
+      "hi": null,
+      "count": 3493,
+      "share": 0.394957
+    }
+  ],
+  "rule": "桶边界仅依据 GT 分布与 ≥5% 规则确定，禁止按模型表现调整"
+}

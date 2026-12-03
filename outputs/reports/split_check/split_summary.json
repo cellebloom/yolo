@@ -1,0 +1,45 @@
+{
+  "rule": "同一序列号不得同时出现在 train 与 val",
+  "train": {
+    "dir": "datasets\\VisDrone\\raw\\VisDrone2019-DET-train\\annotations",
+    "n_files": 6338,
+    "n_seqs": 208
+  },
+  "val": {
+    "dir": "datasets\\VisDrone\\raw\\VisDrone2019-DET-val\\annotations",
+    "n_files": 548,
+    "n_seqs": 76
+  },
+  "test_dev": null,
+  "overlap_train_val_seqs": [
+    "0000072",
+    "0000076",
+    "0000165",
+    "0000166",
+    "0000196",
+    "0000199",
+    "0000220",
+    "0000223",
+    "0000237",
+    "0000256",
+    "0000263",
+    "0000273",
+    "0000290",
+    "0000293",
+    "0000300",
+    "0000303",
+    "0000308",
+    "0000313",
+    "0000315",
+    "0000323",
+    "0000342",
+    "0000345",
+    "0000348",
+    "0000358"
+  ],
+  "overlap_train_testdev_seqs": [],
+  "overlap_val_testdev_seqs": [],
+  "leaked_val_files": 28,
+  "leak_rate_val": 0.051095,
+  "PASS": false
+}

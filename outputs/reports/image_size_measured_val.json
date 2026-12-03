@@ -1,0 +1,10 @@
+{
+  "split": "val",
+  "n_images": 548,
+  "resolution_counts": {
+    "1920x1080": 19,
+    "960x540": 121,
+    "1360x765": 408
+  },
+  "source": "MEASURED（读取实际 jpg 的 shape）"
+}

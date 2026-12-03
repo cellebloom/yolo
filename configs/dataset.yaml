@@ -1,0 +1,13 @@
+# 由 tools/make_dataset_yaml.py 生成，请勿手工编辑
+# 修改后必须重跑本脚本以更新 SHA-256 记录
+#
+# 任务：VisDrone 行人单类检测
+# 类别策略：仅 category==1 (pedestrian) → class 0（详见 outputs/reports/dataset_spec.md）
+# 尺寸分桶：见 configs/size_buckets.json
+
+path: C:/Users/celle/Downloads/YOLO/datasets/VisDrone/processed
+train: train/images
+val: val/images
+
+names:
+  0: pedestrian

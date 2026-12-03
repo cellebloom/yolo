@@ -1,0 +1,19 @@
+{
+  "gate": "Gate 2 - smoke test",
+  "config": {
+    "model": "yolov8n.pt",
+    "epochs": 1,
+    "imgsz": 640,
+    "batch": 8,
+    "device": "0"
+  },
+  "metrics": {
+    "precision": 0.22999,
+    "recall": 0.19663,
+    "mAP50": 0.12417,
+    "mAP50_95": 0.04082
+  },
+  "threshold": 0.1,
+  "PASS": true,
+  "disclaimer": "本结果仅用于验证数据管线，epoch 数远不足以收敛，mAP 数值不得作为模型性能写入报告"
+}

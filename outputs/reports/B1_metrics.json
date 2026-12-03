@@ -1,0 +1,24 @@
+{
+  "epochs_done": 43,
+  "mAP50": 0.37882,
+  "mAP50_95": 0.16352,
+  "precision": 0.51624,
+  "recall": 0.35617,
+  "val_box_loss": 2.07691,
+  "elapsed_sec": 16877.5,
+  "best_mAP50": 0.38059,
+  "best_epoch": 40,
+  "wall_clock_sec": 16877.5,
+  "config": {
+    "model": "yolov8n.pt",
+    "imgsz": 640,
+    "batch": 16,
+    "epochs_target": 100,
+    "seed": 42,
+    "patience": 20,
+    "device": "0"
+  },
+  "run_dir": "outputs\\runs\\B1_640",
+  "status": "INTERRUPTED at epoch 43/100 (not converged)",
+  "note": "regenerated from results.csv; earlier file was a 1-epoch test-run artifact"
+}

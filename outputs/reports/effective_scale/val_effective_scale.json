@@ -1,0 +1,175 @@
+{
+  "split": "val",
+  "mode": "MEASURED",
+  "ann_dir": "datasets\\VisDrone\\raw\\VisDrone2019-DET-val\\annotations",
+  "images_dir": "datasets\\VisDrone\\processed\\val\\images",
+  "n_images": 548,
+  "n_boxes": 8844,
+  "missing_images": 0,
+  "raw_height_px": {
+    "median": 28.0,
+    "p05": 11.0,
+    "p25": 19.0,
+    "p75": 39.0,
+    "p95": 58.0,
+    "min": 3.0,
+    "max": 385.0
+  },
+  "resolution_distribution": {
+    "1920x1080": 19,
+    "960x540": 121,
+    "1360x765": 408
+  },
+  "families": [
+    {
+      "native": "1360x765",
+      "boxes": 7131,
+      "share_boxes": 0.8063,
+      "images": 408,
+      "median_raw_h": 28.0,
+      "imgsz": {
+        "640": {
+          "scale": 0.471,
+          "upsampling": false,
+          "median_h": 13.2,
+          "below_stride8": 0.1566,
+          "below_10": 0.3109
+        },
+        "960": {
+          "scale": 0.706,
+          "upsampling": false,
+          "median_h": 19.8,
+          "below_stride8": 0.0546,
+          "below_10": 0.108
+        },
+        "1280": {
+          "scale": 0.941,
+          "upsampling": false,
+          "median_h": 26.4,
+          "below_stride8": 0.0189,
+          "below_10": 0.0401
+        },
+        "1920": {
+          "scale": 1.412,
+          "upsampling": true,
+          "median_h": 39.5,
+          "below_stride8": 0.0013,
+          "below_10": 0.0094
+        }
+      }
+    },
+    {
+      "native": "960x540",
+      "boxes": 1468,
+      "share_boxes": 0.166,
+      "images": 121,
+      "median_raw_h": 23.0,
+      "imgsz": {
+        "640": {
+          "scale": 0.667,
+          "upsampling": false,
+          "median_h": 15.3,
+          "below_stride8": 0.0974,
+          "below_10": 0.1846
+        },
+        "960": {
+          "scale": 1.0,
+          "upsampling": false,
+          "median_h": 23.0,
+          "below_stride8": 0.0177,
+          "below_10": 0.0525
+        },
+        "1280": {
+          "scale": 1.333,
+          "upsampling": true,
+          "median_h": 30.7,
+          "below_stride8": 0.0027,
+          "below_10": 0.0177
+        },
+        "1920": {
+          "scale": 2.0,
+          "upsampling": true,
+          "median_h": 46.0,
+          "below_stride8": 0.0,
+          "below_10": 0.0007
+        }
+      }
+    },
+    {
+      "native": "1920x1080",
+      "boxes": 245,
+      "share_boxes": 0.0277,
+      "images": 19,
+      "median_raw_h": 30.0,
+      "imgsz": {
+        "640": {
+          "scale": 0.333,
+          "upsampling": false,
+          "median_h": 10.0,
+          "below_stride8": 0.2286,
+          "below_10": 0.4735
+        },
+        "960": {
+          "scale": 0.5,
+          "upsampling": false,
+          "median_h": 15.0,
+          "below_stride8": 0.1184,
+          "below_10": 0.1633
+        },
+        "1280": {
+          "scale": 0.667,
+          "upsampling": false,
+          "median_h": 20.0,
+          "below_stride8": 0.049,
+          "below_10": 0.1061
+        },
+        "1920": {
+          "scale": 1.0,
+          "upsampling": false,
+          "median_h": 30.0,
+          "below_stride8": 0.0,
+          "below_10": 0.0122
+        }
+      }
+    }
+  ],
+  "overall_by_imgsz": {
+    "640": {
+      "median_h": 13.33,
+      "p25_h": 9.41,
+      "p75_h": 18.82,
+      "below_stride8": 0.1488,
+      "below_10": 0.2944,
+      "n": 8844
+    },
+    "960": {
+      "median_h": 20.0,
+      "p25_h": 14.12,
+      "p75_h": 28.24,
+      "below_stride8": 0.0502,
+      "below_10": 0.1003,
+      "n": 8844
+    },
+    "1280": {
+      "median_h": 26.67,
+      "p25_h": 18.82,
+      "p75_h": 37.65,
+      "below_stride8": 0.0171,
+      "below_10": 0.0382,
+      "n": 8844
+    },
+    "1920": {
+      "median_h": 40.0,
+      "p25_h": 28.24,
+      "p75_h": 56.47,
+      "below_stride8": 0.001,
+      "below_10": 0.008,
+      "n": 8844
+    }
+  },
+  "caveat": [
+    "letterbox 按长边缩放、保持长宽比（Ultralytics 默认），未计 padding",
+    "below_stride8 是信息量下界估计，不等于一定检不出",
+    "本表不含任何模型实验结果，纯算术核对"
+  ]
+}
