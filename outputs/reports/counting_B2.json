@@ -1,0 +1,91 @@
+{
+  "tag": "B2",
+  "weights": "outputs/runs/B2_h1_1280/weights/best.pt",
+  "imgsz": 1280,
+  "n_images": 548,
+  "total_gt": 8844,
+  "sweep": [
+    {
+      "conf": 0.05,
+      "MAE": 33.053,
+      "ME": -32.812,
+      "rel_MAE_pct": 298.84,
+      "exact_match_pct": 2.74,
+      "total_pred": 26825,
+      "total_gt": 8844
+    },
+    {
+      "conf": 0.1,
+      "MAE": 14.591,
+      "ME": -13.467,
+      "rel_MAE_pct": 134.17,
+      "exact_match_pct": 8.39,
+      "total_pred": 16224,
+      "total_gt": 8844
+    },
+    {
+      "conf": 0.15,
+      "MAE": 7.814,
+      "ME": -4.974,
+      "rel_MAE_pct": 77.39,
+      "exact_match_pct": 11.31,
+      "total_pred": 11570,
+      "total_gt": 8844
+    },
+    {
+      "conf": 0.2,
+      "MAE": 5.779,
+      "ME": -0.319,
+      "rel_MAE_pct": 55.51,
+      "exact_match_pct": 13.14,
+      "total_pred": 9019,
+      "total_gt": 8844
+    },
+    {
+      "conf": 0.25,
+      "MAE": 5.945,
+      "ME": 2.85,
+      "rel_MAE_pct": 48.42,
+      "exact_match_pct": 12.59,
+      "total_pred": 7282,
+      "total_gt": 8844
+    },
+    {
+      "conf": 0.3,
+      "MAE": 6.662,
+      "ME": 5.042,
+      "rel_MAE_pct": 45.43,
+      "exact_match_pct": 13.32,
+      "total_pred": 6081,
+      "total_gt": 8844
+    },
+    {
+      "conf": 0.4,
+      "MAE": 8.653,
+      "ME": 8.255,
+      "rel_MAE_pct": 51.82,
+      "exact_match_pct": 11.13,
+      "total_pred": 4320,
+      "total_gt": 8844
+    },
+    {
+      "conf": 0.5,
+      "MAE": 10.75,
+      "ME": 10.651,
+      "rel_MAE_pct": 62.96,
+      "exact_match_pct": 7.48,
+      "total_pred": 3007,
+      "total_gt": 8844
+    }
+  ],
+  "best_by_MAE": {
+    "conf": 0.2,
+    "MAE": 5.779,
+    "ME": -0.319,
+    "rel_MAE_pct": 55.51,
+    "exact_match_pct": 13.14,
+    "total_pred": 9019,
+    "total_gt": 8844
+  },
+  "note": "MAE/ME 为逐图人数误差；空标签图（无人）也计入。conf 阈值会同时影响计数与检测，故给出全扫描曲线而非单点。"
+}

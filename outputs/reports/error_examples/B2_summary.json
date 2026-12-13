@@ -1,0 +1,66 @@
+{
+  "tag": "B2",
+  "weights": "outputs/runs/B2_h1_1280/weights/best.pt",
+  "imgsz": 1280,
+  "conf": 0.2,
+  "n_images": 548,
+  "totals": {
+    "gt": 8844,
+    "pred": 9019,
+    "tp": 5062,
+    "fn": 3782,
+    "fp": 3957,
+    "recall": 0.5724,
+    "precision": 0.5613
+  },
+  "files": {
+    "fn_missed": "B2_01_fn_missed.jpg",
+    "fp_false": "B2_02_fp_false.jpg",
+    "overlap_crowd": "B2_03_overlap_crowd.jpg",
+    "tiny_hard": "B2_04_tiny_hard.jpg"
+  },
+  "picked": {
+    "fn_missed": {
+      "stem": "0000295_02400_d_0000033",
+      "gt": 172,
+      "pred": 143,
+      "tp": 104,
+      "fn": 68,
+      "fp": 39,
+      "tiny": 18
+    },
+    "fp_false": {
+      "stem": "0000081_00000_d_0000001",
+      "gt": 65,
+      "pred": 213,
+      "tp": 57,
+      "fn": 8,
+      "fp": 156,
+      "tiny": 1
+    },
+    "overlap_crowd": {
+      "stem": "0000069_00713_d_0000003",
+      "gt": 34,
+      "pred": 44,
+      "tp": 27,
+      "fn": 7,
+      "fp": 17,
+      "tiny": 0
+    },
+    "tiny_hard": {
+      "stem": "0000295_02000_d_0000031",
+      "gt": 120,
+      "pred": 101,
+      "tp": 61,
+      "fn": 59,
+      "fp": 40,
+      "tiny": 48
+    }
+  },
+  "color_legend": {
+    "green": "GT",
+    "red": "prediction",
+    "yellow": "matched (TP)"
+  },
+  "note": "IoU>=0.5 greedy matching; same convention as mAP"
+}
