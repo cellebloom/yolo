@@ -97,13 +97,30 @@ def main() -> None:
     last = rows[-1]
     elapsed = last[i_t] if i_t is not None else 0.0
 
-    # 用最近 5 个 epoch 的平均耗时估算（比全程平均更贴近当前速度）
-    recent = rows[-5:]
-    if len(recent) >= 2 and i_t is not None:
-        d_epochs = len(recent) - 1
-        d_time = recent[-1][i_t] - recent[0][i_t]
-        per = d_time / d_epochs if d_epochs else elapsed / n
-    else:
+    # ----------------------------------------------------------------
+    # 每轮耗时：必须用「相邻两轮的差值」，不能用绝对时间
+    #
+    # 原因：Ultralytics 在 resume 时会把 results.csv 的 time 列**归零重算**。
+    # 例如本项目的 B2：
+    #   epoch 23: time=23352s   ← 第一段训练累计
+    #   epoch 24: time=1062s    ← resume 后重新计数，出现负数跳变
+    # 若直接用 (最近 - 最早)/轮数，会算出负数或荒谬的 ETA。
+    #
+    # 所以这里逐轮求 delta，只保留正数，再取中位数（抗单个异常值）。
+    # ----------------------------------------------------------------
+    per = 0.0
+    if i_t is not None and n >= 2:
+        deltas = []
+        for a, b in zip(rows[:-1], rows[1:]):
+            d = b[i_t] - a[i_t]
+            if d > 0:                       # 丢弃 resume 造成的负数跳变
+                deltas.append(d)
+        if deltas:
+            # 取最近 5 个正 delta 的中位数，比平均更抗卡顿
+            recent = deltas[-5:]
+            recent_sorted = sorted(recent)
+            per = recent_sorted[len(recent_sorted) // 2]
+    if per <= 0:
         per = elapsed / n if n else 0
 
     remain = max(args.total - n, 0) * per
@@ -113,10 +130,8 @@ def main() -> None:
         m = int((sec % 3600) // 60)
         return f"{h}h{m:02d}m"
 
-    print(f"已用时间   : {fmt_h(elapsed)}")
-    print(f"每 epoch   : {fmt_h(per)}（按最近 {len(recent)} 个）")
-    print(f"预计还需   : {fmt_h(remain)}")
-    print(f"预计总时长 : {fmt_h(elapsed + remain)}")
+    print(f"每 epoch   : {fmt_h(per)}（最近若干轮中位数）")
+    print(f"预计还需   : {fmt_h(remain)}（剩余 {max(args.total - n, 0)} 轮）")
     print("-" * 74)
 
     print(f"{'ep':>4}{'mAP50':>9}{'mAP50-95':>10}{'P':>8}{'R':>8}{'box_loss':>10}{'val_loss':>10}")
@@ -132,9 +147,32 @@ def main() -> None:
 
     print("-" * 74)
 
+    # ----------------------------------------------------------------
+    # NaN 检查：Ultralytics 的 val/cls_loss 偶尔会写出 nan
+    # （本项目 B2 的 epoch 25 就是 nan）。若 mAP50 也变 nan，
+    # 说明数值已经崩了，必须停下，不能继续训练。
+    # ----------------------------------------------------------------
+    nan_eps = []
+    for r in rows:
+        ep = int(r[i_ep]) if i_ep is not None else 0
+        if any(
+            idx is not None and r[idx] != r[idx]     # x != x 即 NaN
+            for idx in (i_map50, i_bl, i_vl, i_cl)
+        ):
+            nan_eps.append(ep)
+    if nan_eps:
+        if i_map50 is not None and rows[-1][i_map50] != rows[-1][i_map50]:
+            print(f"❌ 严重：mAP50 为 NaN（epoch {nan_eps[-1]}），训练已崩溃，须回滚到 best.pt")
+        else:
+            print(f"⚠️  epoch {nan_eps} 出现 NaN（非 mAP50 列），"
+                  f"当前 mAP50 仍正常，可继续观察")
+
     # 训练健康度：看 mAP 趋势与 cls_loss（比 box_loss 更灵敏）
     if i_map50 is not None and n >= 1:
-        maps = [r[i_map50] for r in rows]
+        maps = [r[i_map50] for r in rows if r[i_map50] == r[i_map50]]
+        if not maps:
+            print("❌ 全部 mAP50 都是 NaN，无法判断")
+            return
         best = max(maps)
         best_ep = maps.index(best) + 1
         print(f"当前 mAP50 : {maps[-1]:.4f}")

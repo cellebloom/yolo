@@ -1,0 +1,13 @@
+{
+  "status": "FROZEN",
+  "frozen_at": "2026-12-14",
+  "checkpoint": "outputs\\runs\\B2_h1_1280\\weights\\best.pt",
+  "sha256": "5de952eb916961036bd0b50d498d78ed00cbc524d9ff6bf4d365aa76a298591c",
+  "epoch": 26,
+  "imgsz": 1280,
+  "batch": 4,
+  "mAP50": 0.5797,
+  "mAP50_95": 0.285,
+  "reason": "H1 hypothesis confirmed (+19.96 pp over B1); stopped at ep31 due to an accidental --imgsz 1024 resume. best.pt (ep26) is the only clean 1280 checkpoint.",
+  "discarded": "epochs 28-31 trained at imgsz=1024 (mAP50 dropped to 0.5112), not used"
+}
