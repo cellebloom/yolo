@@ -3,10 +3,10 @@
   "weights": "outputs/runs/B2_h1_1280/weights/best.pt",
   "imgsz": 1280,
   "overall": {
-    "mAP50": 0.5797,
-    "mAP50_95": 0.285,
-    "precision": 0.6723,
-    "recall": 0.5137
+    "mAP50": 0.6341,
+    "mAP50_95": 0.3216,
+    "precision": 0.7038,
+    "recall": 0.5591
   },
   "buckets": [
     {
@@ -14,30 +14,30 @@
       "lo": 0.0,
       "hi": 16.0,
       "gt_boxes": 1471,
-      "mAP50": 0.0144,
-      "mAP50_95": 0.0043,
-      "precision": 0.0268,
-      "recall": 0.2339
+      "mAP50": 0.0206,
+      "mAP50_95": 0.0067,
+      "precision": 0.0354,
+      "recall": 0.2808
     },
     {
       "name": "A2_small",
       "lo": 16.0,
       "hi": 32.0,
       "gt_boxes": 4089,
-      "mAP50": 0.2191,
-      "mAP50_95": 0.0908,
-      "precision": 0.2938,
-      "recall": 0.4713
+      "mAP50": 0.2517,
+      "mAP50_95": 0.1076,
+      "precision": 0.3231,
+      "recall": 0.5292
     },
     {
       "name": "A3_medium+A4_large",
       "lo": 32.0,
       "hi": null,
       "gt_boxes": 3284,
-      "mAP50": 0.5524,
-      "mAP50_95": 0.3153,
-      "precision": 0.5338,
-      "recall": 0.5746
+      "mAP50": 0.5892,
+      "mAP50_95": 0.3478,
+      "precision": 0.5779,
+      "recall": 0.5874
     }
   ],
   "method": "按桶筛选 GT 后重跑 val（近似，忽略跨桶匹配）",
