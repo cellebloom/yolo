@@ -1,0 +1,29 @@
+{
+  "epochs_done": 100,
+  "mAP50": 0.41889,
+  "mAP50_95": 0.18406,
+  "precision": 0.56842,
+  "recall": 0.38037,
+  "train_box_loss": 1.93474,
+  "val_box_loss": 2.04217,
+  "elapsed_sec": 13802.8,
+  "best_mAP50": 0.41889,
+  "best_epoch": 100,
+  "wall_clock_sec": 13844.6,
+  "config": {
+    "model": "yolov8n.pt",
+    "imgsz": 640,
+    "batch": 16,
+    "epochs_target": 100,
+    "seed": 42,
+    "patience": 20,
+    "device": "0",
+    "dataset_yaml": "configs\\dataset.yaml"
+  },
+  "run_dir": "outputs\\runs\\B1_640",
+  "gate": {
+    "converged": true,
+    "note": "最后 10 epoch 的 mAP50 波动 < 1% 视为收敛"
+  },
+  "finished": true
+}

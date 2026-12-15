@@ -1,14 +1,15 @@
 {
-  "epochs_done": 43,
-  "mAP50": 0.37882,
-  "mAP50_95": 0.16352,
-  "precision": 0.51624,
-  "recall": 0.35617,
-  "val_box_loss": 2.07691,
-  "elapsed_sec": 16877.5,
-  "best_mAP50": 0.38059,
-  "best_epoch": 40,
-  "wall_clock_sec": 16877.5,
+  "epochs_done": 100,
+  "mAP50": 0.41889,
+  "mAP50_95": 0.18406,
+  "precision": 0.56842,
+  "recall": 0.38037,
+  "train_box_loss": 1.93474,
+  "val_box_loss": 2.04217,
+  "elapsed_sec": 13802.8,
+  "best_mAP50": 0.41889,
+  "best_epoch": 100,
+  "wall_clock_sec": 13844.6,
   "config": {
     "model": "yolov8n.pt",
     "imgsz": 640,
@@ -16,9 +17,12 @@
     "epochs_target": 100,
     "seed": 42,
     "patience": 20,
-    "device": "0"
+    "device": "0",
+    "dataset_yaml": "configs\\dataset.yaml"
   },
   "run_dir": "outputs\\runs\\B1_640",
-  "status": "INTERRUPTED at epoch 43/100 (not converged)",
-  "note": "regenerated from results.csv; earlier file was a 1-epoch test-run artifact"
+  "gate": {
+    "converged": true,
+    "note": "最后 10 epoch 的 mAP50 波动 < 1% 视为收敛"
+  }
 }
