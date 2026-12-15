@@ -1,0 +1,16 @@
+{
+  "sequence": "uav0000137_00458_v",
+  "frames": 80,
+  "gt_frames_with_pedestrians": 233,
+  "with_compensation": {
+    "id_switches": 8,
+    "matched": 1350,
+    "switch_rate_pct": 0.59
+  },
+  "without_compensation": {
+    "id_switches": 10,
+    "matched": 1350,
+    "switch_rate_pct": 0.74
+  },
+  "note": "GT boxes used (no detector noise) to isolate tracking behaviour"
+}
