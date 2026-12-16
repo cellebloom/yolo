@@ -70,28 +70,72 @@ def _resize_for_screen(img, max_w=1280):
     return cv2.resize(img, (max_w, int(h * scale)))
 
 
-def play_video(path: str, wait_key_ms: int = 30) -> None:
-    """直接播放已有结果视频。"""
+def play_video(path: str, speed: float = 1.0) -> None:
+    """
+    直接播放已有结果视频。
+
+    【关键】等待时间必须按视频自身的 fps 计算：
+        每帧等待 = 1000 / fps / speed  (ms)
+    之前固定 waitKey(30) 会把 5 fps 的视频按 33 fps 播 -> 快 6 倍，
+    35 帧 1 秒就放完了。
+
+    键位：q/ESC 退出，空格 暂停/继续，←/→ 逐帧后退/前进（暂停时用）。
+    """
     import cv2
 
     cap = cv2.VideoCapture(path)
     if not cap.isOpened():
         raise SystemExit(f"[FATAL] 无法打开视频: {path}")
-    win = "UAV Pedestrian Counting - press q to quit, space = pause"
+
+    src_fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    n_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+    wait_ms = max(1, int(round(1000.0 / src_fps / max(speed, 0.05))))
+
+    win = "UAV Pedestrian Counting - q quit, space pause, <-/-> step"
     cv2.namedWindow(win, cv2.WINDOW_NORMAL)
     cv2.resizeWindow(win, 1280, 720)
+
+    print(f"playing {path}")
+    print(f"  fps={src_fps:.1f}  frames={n_frames}  speed={speed}x  "
+          f"wait={wait_ms}ms/frame  (~{n_frames/src_fps/speed:.1f}s)")
+
     paused = False
+    key = -1
     while True:
         if not paused:
             ok, frame = cap.read()
             if not ok:
                 break
             cv2.imshow(win, _resize_for_screen(frame))
-        key = cv2.waitKey(wait_key_ms if not paused else 50) & 0xFF
+            # 用 waitKey 控制节奏，同时读取按键
+            key = cv2.waitKey(wait_ms) & 0xFF
+            if key in (ord("q"), 27):
+                break
+            if key == 32:
+                paused = True
+            continue
+
+        # ---- paused: 只处理按键 ----
+        key = cv2.waitKey(30) & 0xFF
         if key in (ord("q"), 27):
             break
         if key == 32:
-            paused = not paused
+            paused = False
+        elif key in (ord("n"), ord("d")):
+            # 暂停时单步前进
+            ok, frame = cap.read()
+            if not ok:
+                break
+            cv2.imshow(win, _resize_for_screen(frame))
+        elif key == ord("p"):
+            # 暂停时单步后退
+            pos = cap.get(cv2.CAP_PROP_POS_FRAMES)
+            if pos > 1:
+                cap.set(cv2.CAP_PROP_POS_FRAMES, pos - 2)
+                ok, frame = cap.read()
+                if ok:
+                    cv2.imshow(win, _resize_for_screen(frame))
+
     cap.release()
     cv2.destroyAllWindows()
     print("playback finished")
@@ -182,6 +226,8 @@ def run_live(args) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description="可视化播放 / 实时推理显示")
     ap.add_argument("--play", default=None, help="直接播放已有结果视频")
+    ap.add_argument("--speed", type=float, default=1.0,
+                    help="播放速度倍率，默认 1.0（按视频自身 fps）；0.5=慢放，2=快放")
     ap.add_argument("--weights", default="outputs/runs/B2_h1_1280/weights/best.pt")
     ap.add_argument("--video", default="outputs/videos/demo_vid_seq_uav0000137.mp4")
     ap.add_argument("--image", default=None, help="单图模式")
@@ -192,7 +238,7 @@ def main() -> None:
     args = ap.parse_args()
 
     if args.play:
-        play_video(args.play)
+        play_video(args.play, speed=args.speed)
     else:
         run_live(args)
 
