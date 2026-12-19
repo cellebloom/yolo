@@ -68,6 +68,18 @@ B2 F1=28.97 fps, F2=18.39 fps, F3=3.68×；B1 F1=46.20 fps, F2=25.37 fps, F3=5.0
 
 ---
 
+## 网页版演示（上传即出结果）
+
+`powershell
+python tools/web_demo.py
+# 浏览器打开 http://127.0.0.1:7860
+`
+
+上传图片/视频 → 选模型与 imgsz/conf → 页面显示带框结果和人数（视频自动转 H.264 可播放）。
+详细用法见 [README_zh.md](README_zh.md) 第 3.4 节。
+
+---
+
 ## 快速开始
 
 **完整步骤见 [`docs/RUN.md`](docs/RUN.md)。** 最短路径（数据已就位的机器）：

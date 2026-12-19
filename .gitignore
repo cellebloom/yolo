@@ -54,3 +54,8 @@ desktop.ini
 # 视频文件较大，不入库（可由脚本重新生成）
 outputs/videos/*.mp4
 
+
+# web demo uploads/results (generated at runtime)
+outputs/web/uploads/
+outputs/web/results/
+

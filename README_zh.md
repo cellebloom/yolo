@@ -157,6 +157,34 @@ python tools/show_demo.py --weights outputs/runs/B2_h1_1280/weights/best.pt --im
 
 ---
 
+## 3.4 网页版演示（上传图片/视频 → 看画框+人数）
+
+想要“像网页应用一样上传文件就出结果”的，用这个本地网页版：
+
+```powershell
+cd C:\Users\celle\Downloads\YOLO
+$env:YOLO_CONFIG_DIR = "C:\Users\celle\Downloads\YOLO\outputs\.ultralytics"
+python tools/web_demo.py
+```
+
+然后浏览器打开 **http://127.0.0.1:7860**
+
+用法：
+1. 点虚线框选择文件，或直接把图片/视频拖进去（jpg/png/mp4/avi）
+2. 选模型（B2 1280 或 B1 640）、imgsz、置信度 conf
+3. 点「开始检测」→ 页面直接显示带框结果 + 人数
+   - 图片：显示 count=N
+   - 视频：显示播放器，每帧有红框+置信度，左上角 count=N frame=i；下方显示 min/max/mean 人数
+4. 视频输出会自动用 ffmpeg 转成 H.264，浏览器可以直接播放
+
+说明：
+- 纯本地推理（只监听 127.0.0.1），不上传外网
+- 上传文件放在 \outputs/web/uploads/\，结果在 \outputs/web/results/\（已 gitignore）
+- 处理是同步的：视频越长等越久（35 帧约 4 秒，120 帧约 30 秒）
+- 框架用 Flask（本机已装），不需要额外安装
+
+---
+
 ## 4. 跑检测/计数/跟踪流水线（生成新结果）
 
 ### 4.1 视频逐帧检测 + 计数（写 mp4 + 报告）
