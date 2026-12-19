@@ -1,28 +1,36 @@
-# UAV-Pedestrian-Counting 依赖清单
+# ============================================================================
+# UAV 无人机俯视行人计数系统 — 依赖清单
 #
-# 说明：
-#   Phase 1（数据地基）只用到 numpy / opencv / matplotlib。
-#   训练相关依赖（torch / ultralytics）在进入 Phase 2 前不必安装，
-#   但已列出并注明用途，避免到时候反复查版本。
-#
-# 安装：
+# 安装（Windows / PowerShell）：
 #   pip install -r requirements.txt
 #
-# 若只需跑 Phase 1 的数据脚本（省掉 2GB 的 torch）：
-#   pip install numpy opencv-python matplotlib
+# 注意：
+#   1) 请先装 CUDA 版 torch，再装 ultralytics（否则 ultralytics 会拉 CPU 版 torch）
+#   2) 本项目在 Python 3.11.9 / Windows 11 上验证
+#   3) 不要在装 opencv-python 之后再装 opencv-python-headless（会覆盖 GUI 版，
+#      导致 cv2.namedWindow 报 "function is not implemented"）
+# ============================================================================
 
-# ---- Phase 1：数据转换、统计、可视化 ----
+# ---- 基础 ----
 numpy>=1.24,<3
+PyYAML>=6.0
+
+# ---- 图像处理 / 可视化 ----
+# 必须是带 GUI 的 opencv-python（不能是 headless）
 opencv-python>=4.8
 matplotlib>=3.7
 
-# ---- Phase 2+：模型训练与推理 ----
-# 注意：ultralytics 会自动拉 torch，请按本机 CUDA 版本自行选择 torch 安装源
-#   CUDA 11.8: pip install torch --index-url https://download.pytorch.org/whl/cu118
-#   CPU only : pip install torch --index-url https://download.pytorch.org/whl/cpu
-# ultralytics>=8.0
-# torch>=2.0
+# ---- 模型训练与推理 ----
+# CUDA 12.8 版 torch（与项目验证环境一致）：
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+# CPU only：
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch>=2.0
+torchvision>=0.15
+ultralytics>=8.0
 
-# ---- Phase 5：跟踪 / 评测（按需） ----
-# scipy>=1.10          # 匈牙利匹配等
-# pandas>=2.0          # 汇总 results.csv
+# ---- 网页版演示 ----
+flask>=3.0
+
+# ---- 视频网页播放转码（H.264）----
+imageio-ffmpeg>=0.4
